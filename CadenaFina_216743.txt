@@ -1,0 +1,26 @@
+/**
+ * Asignacion 3 - Cadena Fina
+ * Nombre: Jose Miguel Rodriguez Reyna
+ * ID: 216743
+ */
+
+ fun String.esFina(): Boolean{
+    // Condicion 1
+    val noSubcadenas = !this.contains("bu") && !this.contains("ba") && !this.contains("be")
+    // Condicion 2
+    val vocales = this.count { it in "aeiou" }
+    val tresVocales = vocales >= 3
+    // Condicion 3
+    val letraDoble = this.zipWithNext().any { it.first == it.second }
+
+    val condicionesCumplidas = listOf(noSubcadenas, tresVocales, letraDoble).count { it }
+    return condicionesCumplidas >= 2
+ }
+
+ fun main(args: Array<String>){
+    println("bac".esFina())
+    println("aza".esFina())
+    println("abaca".esFina())
+    println("baaa".esFina())
+    println("aab".esFina())
+ }
